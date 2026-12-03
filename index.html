@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Naveen Kumar Jeevanantham — Portfolio</title>
-<meta name="description" content="Portfolio of Naveen Kumar Jeevanantham, M.S. Cybersecurity student at Purdue University seeking cybersecurity internships.">
+<title>Naveen Jeevanantham — Portfolio</title>
+<meta name="description" content="Portfolio of Naveen Jeevanantham, M.S. Cybersecurity student at Purdue University seeking cybersecurity internships.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Fira+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -164,9 +164,9 @@ h2.sec{font-size:clamp(30px,3.4vw,38px);font-weight:400;margin-bottom:20px}
 <aside>
   <div class="me">
     <div class="avatar">
-      <img src="photo-final.jpg" alt="Naveen Kumar Jeevanantham" style="width:100%;height:100%;object-fit:cover">
+      <img src="photo-final.jpg" alt="Naveen Jeevanantham" style="width:100%;height:100%;object-fit:cover">
     </div>
-    <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:21pt;font-weight:700">Naveen Kumar Jeevanantham</h1>
+    <h1 style="font-family:Arial,Helvetica,sans-serif;font-size:21pt;font-weight:700">Naveen Jeevanantham</h1>
     <p class="tag" style="font-size:12pt">M.S. Cybersecurity &amp; Trusted Systems @ Purdue | AI Security Benchmark Research with Sekura AI | Published Patent Application</p>
   </div>
   <ul class="menu" id="menu">
@@ -177,7 +177,7 @@ h2.sec{font-size:clamp(30px,3.4vw,38px);font-weight:400;margin-bottom:20px}
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="socials" id="socials"></div>
-  <div class="fine">© 2026 Naveen Kumar Jeevanantham</div>
+  <div class="fine">© 2026 Naveen Jeevanantham</div>
 </aside>
 
 <main id="main">
@@ -329,13 +329,13 @@ const showDetail=p=>{
     <a class="btn" href="#projects">All projects</a>
   </div>`;
   main.hidden=true;det.hidden=false;window.scrollTo(0,0);mark(p.sec||'projects');
-  document.title=p.n+" — Naveen Kumar Jeevanantham";
+  document.title=p.n+" — Naveen Jeevanantham";
 };
 const route=()=>{
   const h=location.hash.slice(1);
   const p=h.startsWith('project-')&&projects.find(x=>'project-'+x.id===h);
   if(p){showDetail(p);return;}
-  const was=main.hidden;main.hidden=false;det.hidden=true;document.title="Naveen Kumar Jeevanantham — Portfolio";
+  const was=main.hidden;main.hidden=false;det.hidden=true;document.title="Naveen Jeevanantham — Portfolio";
   if(was){const t=h&&document.getElementById(h);requestAnimationFrame(()=>t?t.scrollIntoView():window.scrollTo(0,0));}
 };
 window.addEventListener('hashchange',route);
