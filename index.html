@@ -127,13 +127,18 @@ h2.sec{font-size:clamp(30px,3.4vw,38px);font-weight:400;margin-bottom:20px}
 /* education timeline */
 .ed-head{font-size:24px;font-weight:500;margin:26px 0 16px}
 .edu{list-style:none;margin:0 0 24px;padding:0}
-.edu li{position:relative;display:flex;gap:16px;padding-bottom:22px}
-.edu li:last-child{padding-bottom:0}
-.edu li:not(:last-child)::before{content:"";position:absolute;left:27px;top:62px;bottom:6px;width:2px;background:var(--line)}
+.edu>li{position:relative;display:flex;gap:16px;padding-bottom:22px}
+.edu>li:last-child{padding-bottom:0}
+.edu>li:not(:last-child)::before{content:"";position:absolute;left:27px;top:62px;bottom:6px;width:2px;background:var(--line)}
 .edu img{flex:none;width:56px;height:56px;border-radius:6px;object-fit:contain;border:1px solid var(--line)}
 .edu h4{margin:0;font-size:19px;font-weight:500;line-height:1.3}
 .edu p{margin:0!important;font-size:16px}
 .edu .ed-date,.edu .ed-note{color:var(--muted);font-size:15px}
+.proj{margin:0}
+.proj .ed-pic{flex:none;align-self:flex-start;width:56px;height:56px;overflow:hidden;border:1px solid var(--line);border-radius:6px}
+.proj .ed-pic img,.proj .ed-pic svg{display:block;width:54px;height:54px;object-fit:cover;border:0;border-radius:0;transform:scale(1.3)}
+.proj .tags{margin:8px 0}
+.proj .btn{min-height:44px;padding:0 16px}
 </style>
 </head>
 <body>
@@ -278,7 +283,11 @@ const card=p=>`
     <a class="btn" href="#project-${p.id}">Read More</a>
   </div>
 </article>`;
-document.getElementById('projList').innerHTML=projects.filter(p=>p.sec!=='patent').map(card).join('');
+const step=p=>`
+<li><a class="ed-pic" href="#project-${p.id}" tabindex="-1" aria-hidden="true">${p.img?`<img src="${esc(p.img)}" alt="">`:darkArt(p)}</a>
+  <div><h4>${esc(p.n)}</h4><p>${esc(p.d)}</p>${p.y?`<p class="ed-date">${esc(p.y)}</p>`:''}${tags(p.t)}<a class="btn" href="#project-${p.id}">Read More</a></div>
+</li>`;
+document.getElementById('projList').innerHTML=`<ol class="edu proj">${projects.filter(p=>p.sec!=='patent').map(step).join('')}</ol>`;
 document.getElementById('patentList').innerHTML=projects.filter(p=>p.sec==='patent').map(card).join('');
 
 document.getElementById('expList').innerHTML=exp.map(e=>`
