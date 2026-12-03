@@ -124,6 +124,16 @@ h2.sec{font-size:clamp(30px,3.4vw,38px);font-weight:400;margin-bottom:20px}
   .facts,.dfacts{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
+/* education timeline */
+.ed-head{font-size:24px;font-weight:500;margin:26px 0 16px}
+.edu{list-style:none;margin:0 0 24px;padding:0}
+.edu li{position:relative;display:flex;gap:16px;padding-bottom:22px}
+.edu li:last-child{padding-bottom:0}
+.edu li:not(:last-child)::before{content:"";position:absolute;left:27px;top:62px;bottom:6px;width:2px;background:var(--line)}
+.edu img{flex:none;width:56px;height:56px;border-radius:6px;object-fit:contain;border:1px solid var(--line)}
+.edu h4{margin:0;font-size:19px;font-weight:500;line-height:1.3}
+.edu p{margin:0!important;font-size:16px}
+.edu .ed-date,.edu .ed-note{color:var(--muted);font-size:15px}
 </style>
 </head>
 <body>
@@ -172,12 +182,15 @@ h2.sec{font-size:clamp(30px,3.4vw,38px);font-weight:400;margin-bottom:20px}
       <h3 class="hello">Hey there, nice to meet you</h3>
       <p>I'm Naveen, a master's student in Cybersecurity &amp; Trusted Systems at Purdue University and a Graduate Teaching Assistant for incident response and digital forensics. I'm looking for a <strong>cybersecurity internship</strong>.</p>
       <p>I have 1+ years of experience across security operations, incident response, vulnerability management and cloud security. I'm also an inventor on a published patent application for video watermarking.</p>
-      <div class="facts">
-        <div><span>University</span><img src="logo-purdue.png" alt="" style="width:28px;height:28px;object-fit:contain;vertical-align:middle;margin-right:8px">Purdue University</div>
-        <div><span>Degree</span>M.S. Cybersecurity &amp; Trusted Systems</div>
-        <div><span>Graduation</span>Expected December 2027</div>
-        <div><span>Location</span>West Lafayette, IN</div>
-      </div>
+      <h3 class="ed-head">Education</h3>
+      <ol class="edu">
+        <li><img src="logo-purdue-black.png" alt="" style="background:#000;padding:0px">
+          <div><h4>Purdue University</h4><p>M.S. Cybersecurity &amp; Trusted Systems</p><p class="ed-date">May 2026 – Present · Expected December 2027 · West Lafayette, IN</p></div></li>
+        <li><img src="logo-northeastern.png" alt="" style="background:#c8322f;padding:0px">
+          <div><h4>Northeastern University</h4><p>M.S. Cybersecurity</p><p class="ed-date">Jan 2026 – Apr 2026 · Boston, MA</p><p class="ed-note">Completed the first semester, then transferred to Purdue University.</p></div></li>
+        <li><img src="logo-vit.png" alt="" style="background:#14315c;padding:4px">
+          <div><h4>Vellore Institute of Technology</h4><p>B.Tech Computer Science, Information Security</p><p class="ed-date">Graduated July 2025 · Vellore, India</p></div></li>
+      </ol>
       <p class="muted" style="margin-bottom:10px">Interests</p>
       <ul class="interests" id="interests"></ul>
       <div class="btns">
