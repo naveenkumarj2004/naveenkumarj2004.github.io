@@ -164,6 +164,11 @@ section:not(#about) h2.sec,#detail h1{font-weight:600}
 section:not(#about) *,#detail *{font-family:'Baskerville Old Face','Libre Baskerville',Baskerville,Georgia,serif}
 section:not(#about) h2.sec,#detail h1{font-weight:700}
 section:not(#about) h3,section:not(#about) h4,#detail h2,#detail h3{font-weight:700}
+.exp .btn{min-height:44px;padding:0 16px;margin-top:6px}
+.dsub{color:var(--muted);font-size:16px;margin:-6px 0 18px}
+.fig{margin:18px 0 26px}
+.fig img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff}
+.fig figcaption{color:var(--muted);font-size:14.5px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -284,17 +289,138 @@ const art={
   game:c=>`<rect width="300" height="300" fill="${c}"/><rect x="40" y="60" width="220" height="180" rx="8" fill="#111"/><text x="58" y="100" fill="#7ee787" font-family="monospace" font-size="15">&gt; look around</text><text x="58" y="126" fill="#c9d1d9" font-family="monospace" font-size="13">You are in a dark</text><text x="58" y="146" fill="#c9d1d9" font-family="monospace" font-size="13">library. A door is</text><text x="58" y="166" fill="#c9d1d9" font-family="monospace" font-size="13">to the north.</text><text x="58" y="198" fill="#7ee787" font-family="monospace" font-size="15">&gt; go north_</text>`
 };
 const projects=[
-  {"id": "sekura-benchmark", "n": "Sekura Benchmark", "y": "2026", "a": "ml", "d": "Industry-collaborated research comparing specialized security scanners with LLM-based vulnerability analysis.", "t": ["LLM Security", "Security Scanners", "Evaluation"], "role": "Researcher", "time": "", "about": "I collaborate with a cybersecurity company to find where AI-assisted security analysis adds measurable value and where established security tools remain more reliable.", "did": ["Review AI security benchmarks, including CVE-Bench, Cybench, CyberGym and BountyBench", "Document the evaluation methodology and comparative results", "Assess detection accuracy, false positives and finding quality"], "res": ["Published reviews of 8 AI security benchmarks on GitHub"], "gh": "https://github.com/naveenkumarj2004/Sekura-benchmark-reviews", "demo": "", "img": "art-sekura-benchmark.svg"},
-  {"id": "hacking-for-defense", "n": "Swarming Without Strings", "y": "2026", "a": "robot", "d": "A Hacking for Defense project on the security and resilience of autonomous drone systems (Army-763).", "t": ["Risk Assessment", "Communications Security", "Resilience"], "role": "Cybersecurity Lead", "time": "Ongoing", "about": "A U.S. Department of Defense sponsored project at Purdue. I lead the cybersecurity work and coordinate a multidisciplinary team.", "did": ["Assess communications security, jamming, telemetry vulnerabilities and failure modes", "Identify operational risks, resilience gaps and remediation priorities", "Analyzed insights from interviews with 50+ defense professionals at the AUSA Annual Meeting"], "res": ["Represented Purdue on a fully funded trip to Washington, D.C."], "gh": "", "demo": "", "img": "art-swarm-color.svg"},
-  {"id": "cloud-threat-detection", "n": "Cloud Threat Detection with ML", "y": "2024", "a": "ml", "img": "art-cloud-color.svg", "d": "A machine-learning prototype that classifies network traffic as normal or anomalous and triggers a response.", "t": ["Python", "scikit-learn", "Random Forest", "SVM"], "role": "Solo project", "time": "", "about": "My B.Tech project at VIT. Manual monitoring struggles with the volume of cloud network traffic, so I built and compared models that flag anomalous connections and demonstrate an automated threat response workflow.", "did": ["Prepared network intrusion data with 41 connection features: cleaning, encoding and scaling", "Trained and compared Random Forest, Decision Tree and SVM models", "Demonstrated an automated response when anomalous traffic is detected"], "res": ["Academic prototype: not yet validated on live cloud traffic"], "gh": "https://github.com/naveenkumarj2004/cloud-threat-detection-ml", "demo": ""},
-  {"id": "storysprout", "n": "StorySprout", "y": "", "a": "web", "d": "An AI-powered storytelling web app built for an IBM hackathon.", "t": ["FastAPI", "Next.js", "MongoDB Atlas", "Google OAuth"], "role": "", "time": "", "about": "A web application that uses AI for storytelling, with secure user authentication and access controls.", "did": ["Developed the app using FastAPI, Next.js and MongoDB Atlas", "Implemented Google OAuth sign-in and access controls", "Added input sanitization and automated safety validation to prevent unsafe outputs"], "res": [], "gh": "", "demo": "", "img": "art-story-color.svg"},
-  {"id": "video-watermarking", "n": "Quantum-Enhanced Video Watermarking", "y": "2025", "a": "web", "img": "art-video-watermarking.svg", "d": "Video watermarking research for digital content protection, with a published Indian patent application.", "t": ["Python", "OpenCV", "PyWavelets", "DWT"], "role": "Co-inventor · team of 3", "time": "", "about": "A research prototype that embeds ownership data into video frames, combining wavelet-based watermarking with simulated quantum-inspired operations. Published patent application 202541122031 (publication ID IN202541122031).", "did": ["Built a watermarking prototype using the discrete wavelet transform", "Compared DWT, quantum-inspired and hybrid techniques, including a Gaussian noise test", "Measured visual quality with metrics such as PSNR and SSIM"], "res": ["Indian patent application published", "Project report: 89.65 dB PSNR for the quantum-inspired method, against 71.20 dB for DWT"], "gh": "https://github.com/naveenkumarj2004/Watermarking", "demo": "", "sec": "patent"}
+  {"id": "sekura-benchmark", "n": "Sekura Benchmark", "y": "2026", "a": "ml", "d": "Industry-collaborated research comparing specialized security scanners with LLM-based vulnerability analysis.", "t": ["LLM Security", "Security Scanners", "Evaluation"], "role": "Researcher", "time": "", "about": "I collaborate with a cybersecurity company to find where AI-assisted security analysis adds measurable value and where established security tools remain more reliable.", "did": ["Review AI security benchmarks, including CVE-Bench, Cybench, CyberGym and BountyBench", "Document the evaluation methodology and comparative results", "Assess detection accuracy, false positives and finding quality"], "res": ["Published reviews of 8 AI security benchmarks on GitHub"], "gh": "https://github.com/naveenkumarj2004/Sekura-benchmark-reviews", "demo": "", "img": "art-sekura-benchmark.svg", "sub": "Sekura AI · AI-Powered Vulnerability Research · Oct 2026 – Apr 2027", "full": ["Conducting industry-collaborative research at Sekura AI, benchmarking LLM-based vulnerability discovery against traditional scanners, including Semgrep, Nmap, and Nuclei, while developing Python-based reproducible evaluation methods for detection precision, recall, and false-positive rates.", "Designing independent methods to reproduce and verify reported vulnerabilities through proof-of-exploit evidence, assessing finding reliability and comparing general-purpose versus cybersecurity-tuned LLMs for AI-powered security testing under controlled conditions.", "Secured special approval from Purdue University’s Graduate Research Committee to undertake this industry-collaborative research as a graduate independent study, with findings intended for development into a peer-reviewed journal publication, reflecting the project's technical significance and relevance to emerging AI-powered vulnerability discovery and security evaluation technologies."], "figs": [["sekura-pipeline.png", "How a benchmark task is run: collect, check, AI works, grade, score."]]},
+  {"id": "hacking-for-defense", "n": "Swarming Without Strings", "y": "2026", "a": "robot", "d": "A Hacking for Defense project on the security and resilience of autonomous drone systems (Army-763).", "t": ["Risk Assessment", "Communications Security", "Resilience"], "role": "Cybersecurity Lead", "time": "Ongoing", "about": "A U.S. Department of Defense sponsored project at Purdue. I lead the cybersecurity work and coordinate a multidisciplinary team.", "did": ["Assess communications security, jamming, telemetry vulnerabilities and failure modes", "Identify operational risks, resilience gaps and remediation priorities", "Analyzed insights from interviews with 50+ defense professionals at the AUSA Annual Meeting"], "res": ["Represented Purdue on a fully funded trip to Washington, D.C."], "gh": "", "demo": "", "img": "art-swarm-color.svg", "sub": "U.S. Department of Defense-sponsored Hacking for Defense drone-security project", "full": ["Serving as Cybersecurity Lead on a U.S. Department of Defense-sponsored Hacking for Defense drone-security project, having interviewed 50+ U.S. and Israeli defense professionals."], "figs": []},
+  {"id": "cloud-threat-detection", "n": "Cloud Threat Detection with ML", "y": "2024", "a": "ml", "img": "art-cloud-color.svg", "d": "A machine-learning prototype that classifies network traffic as normal or anomalous and triggers a response.", "t": ["Python", "scikit-learn", "Random Forest", "SVM"], "role": "Solo project", "time": "", "about": "My B.Tech project at VIT. Manual monitoring struggles with the volume of cloud network traffic, so I built and compared models that flag anomalous connections and demonstrate an automated threat response workflow.", "did": ["Prepared network intrusion data with 41 connection features: cleaning, encoding and scaling", "Trained and compared Random Forest, Decision Tree and SVM models", "Demonstrated an automated response when anomalous traffic is detected"], "res": ["Academic prototype: not yet validated on live cloud traffic"], "gh": "https://github.com/naveenkumarj2004/cloud-threat-detection-ml", "demo": "", "sub": "ML-driven Automated Threat Detection and Response for Cloud Security", "full": ["Achieved ~99% threat-detection accuracy and reduced false alerts by 95% across 22,000+ AWS and Microsoft Azure cloud traffic flows by developing an automated machine learning-based intrusion detection system using SVM, Decision Tree, and Random Forest.", "Reduced server load by 35% and downtime by 40% through load-balancing optimization and root-cause analysis of suspicious network incidents and infrastructure issues."], "figs": [["cloud-architecture.png", "System architecture: cloud environment, data collection, threat detection and response layers."], ["cloud-dataflow.png", "Data flow: raw data is preprocessed, checked by the detection model, logged and passed to the response step."], ["cloud-response-log.png", "Automated threat response output: each detected threat triggers a response."]]},
+  {"id": "storysprout", "n": "StorySprout", "y": "", "a": "web", "d": "An AI-powered storytelling web app built for an IBM hackathon.", "t": ["FastAPI", "Next.js", "MongoDB Atlas", "Google OAuth"], "role": "", "time": "", "about": "A web application that uses AI for storytelling, with secure user authentication and access controls.", "did": ["Developed the app using FastAPI, Next.js and MongoDB Atlas", "Implemented Google OAuth sign-in and access controls", "Added input sanitization and automated safety validation to prevent unsafe outputs"], "res": [], "gh": "", "demo": "", "img": "art-story-color.svg", "sub": "IBM Hackathon: StorySprout – AI Powered Storytelling Platform with Safety controls", "full": ["Engineered an AI-driven personalized storytelling platform for children featuring guided story generation, voice input, multilingual support, secure user-history tracking, age verification, and automated safety controls for age-appropriate content.", "Built a six-agent AI platform using IBM watsonx Granite, FastAPI, Next.js, and MongoDB Atlas, implementing agentic workflows, multi-agent orchestration, Google OAuth, input sanitization, and SafetyAgent-based output validation to enhance AI reliability, mitigate hallucinations, and prevent unsafe content generation."], "figs": [["storysprout-banner.jpg", "StorySprout: plant knowledge, grow imagination."]]},
+  {"id": "video-watermarking", "n": "Quantum-Enhanced Video Watermarking", "y": "2025", "a": "web", "img": "art-video-watermarking.svg", "d": "Video watermarking research for digital content protection, with a published Indian patent application.", "t": ["Python", "OpenCV", "PyWavelets", "DWT"], "role": "Co-inventor · team of 3", "time": "", "about": "A research prototype that embeds ownership data into video frames, combining wavelet-based watermarking with simulated quantum-inspired operations. Published patent application 202541122031 (publication ID IN202541122031).", "did": ["Built a watermarking prototype using the discrete wavelet transform", "Compared DWT, quantum-inspired and hybrid techniques, including a Gaussian noise test", "Measured visual quality with metrics such as PSNR and SSIM"], "res": ["Indian patent application published", "Project report: 89.65 dB PSNR for the quantum-inspired method, against 71.20 dB for DWT"], "gh": "https://github.com/naveenkumarj2004/Watermarking", "demo": "", "sec": "patent", "sub": "Patent Published Research: Quantum-Enhanced Watermarking System for Video Security", "full": ["Built a DWT watermarking system embedding ownership data into video streams with high visual fidelity and reliable recovery, reducing piracy by 80%+ through enhanced synchronization and secure key generation.", "Innovative watermarking research project resulted in published from 11,000+ for patent rights acceptance."], "note": "Patent #202541122031 · Publication ID IN202541122031", "figs": [["watermarking.png", "Sample frames: original compared with DWT, QTWM, DQTWM and DQTWM with Gaussian noise."]]}
 ];
 const exp=[
-  {"n": "Graduate Teaching Assistant", "o": "Purdue University · West Lafayette, IN", "y": "Fall 2026", "ini": "PU", "d": "Incident Response Management (CNIT 47000) and Digital Forensics (CNIT 32300).", "t": ["Suricata", "Sysmon", "Kibana/Elastic", "Autopsy", "Volatility"], "p": ["Lead incident response and security monitoring labs covering detection, log analysis and remediation", "Facilitate forensics labs on evidence acquisition, integrity verification and artifact analysis", "Review student findings and give feedback on methodology and technical reporting"], "logo": "logo-purdue.png"},
-  {"n": "Vulnerability Assessment and Offensive Security Intern", "o": "Infoziant Security · Chennai, India", "y": "Jun – Dec 2025", "ini": "IN", "d": "Risk-based vulnerability assessment and remediation.", "t": ["Tenable Nessus", "CVE Prioritization", "Remediation"], "p": ["Identified and prioritized 150+ vulnerabilities, reducing security exposure by 65%", "Investigated a critical OpenSSH authentication vulnerability and recommended an upgrade", "Automated severity classification and false-positive filtering, reaching nearly 90% SLA closure"], "logo": "logo-infoziant.png"},
-  {"n": "Security Operations Analyst Intern", "o": "Prompt Infotech · Coimbatore, India", "y": "Dec 2024 – May 2025", "ini": "PI", "d": "Security monitoring, alert tuning and event investigation.", "t": ["Security Monitoring", "Firewall Logs", "Alert Triage"], "p": ["Reduced unnecessary alerts by 35% by tuning monitoring rules and thresholds", "Analyzed firewall and authentication logs to detect and contain security events, including privilege escalation and data exfiltration attempts"], "logo": "logo-prompt.png"},
-  {"n": "System Administrator Intern", "o": "Amshuhu iTech Solutions · Chennai, India", "y": "Aug – Oct 2023", "ini": "AI", "d": "Windows and Linux hardening and administration.", "t": ["Windows", "Linux", "Active Directory", "PowerShell"], "p": ["Hardened systems through patching, vulnerability checks and secure configuration", "Automated Active Directory user and permission administration with PowerShell"], "logo": "logo-amshuhu.png"}
+ {
+  "id": "sekura-ai",
+  "n": "AI-Powered Vulnerability Research",
+  "o": "Sekura AI · San Jose, CA",
+  "y": "Oct 2026 – Apr 2027",
+  "ini": "SA",
+  "d": "Industry-collaborative research benchmarking LLM-based vulnerability discovery against traditional security scanners.",
+  "t": [
+   "Python",
+   "Semgrep",
+   "Nmap",
+   "Nuclei",
+   "LLM Evaluation"
+  ],
+  "blurb": "AI-Native Cybersecurity company focused on Vulnerability detection, validation and automated security analysis",
+  "secs": [
+   {
+    "p": [
+     "Conducting industry-collaborative research at Sekura AI, benchmarking LLM-based vulnerability discovery against traditional scanners, including Semgrep, Nmap, and Nuclei, while developing Python-based reproducible evaluation methods for detection precision, recall, and false-positive rates.",
+     "Designing independent methods to reproduce and verify reported vulnerabilities through proof-of-exploit evidence, assessing finding reliability and comparing general-purpose versus cybersecurity-tuned LLMs for AI-powered security testing under controlled conditions.",
+     "Secured special approval from Purdue University’s Graduate Research Committee to undertake this industry-collaborative research as a graduate independent study, with findings intended for development into a peer-reviewed journal publication, reflecting the project's technical significance and relevance to emerging AI-powered vulnerability discovery and security evaluation technologies."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "purdue-ta",
+  "n": "Graduate Teaching Assistant",
+  "o": "Purdue University · West Lafayette, IN",
+  "y": "Aug 2026 – Apr 2027",
+  "ini": "PU",
+  "logo": "logo-purdue.png",
+  "d": "Incident Response Management (CNIT 47000) and Digital Forensics (CNIT 32300).",
+  "t": [
+   "Suricata",
+   "Sysmon",
+   "Kibana/Elastic",
+   "Autopsy",
+   "Volatility"
+  ],
+  "secs": [
+   {
+    "h": "Incident Response Management | CNIT 47000",
+    "p": [
+     "Lead hands-on incident response and security monitoring labs using Suricata, Sysmon, Windows Event Logs, and Kibana/Elastic, covering intrusion detection, log analysis, incident investigation, remediation, root-cause analysis, false-positive validation, and technical reporting."
+    ]
+   },
+   {
+    "h": "Digital Forensics | CNIT 32300",
+    "p": [
+     "Facilitate hands-on digital forensics labs using Autopsy, FTK Imager, Volatility, and write blockers, covering evidence acquisition, artifact analysis, integrity verification, forensic investigations, chain of custody, technical troubleshooting, and validation of investigative findings."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "infoziant",
+  "n": "Offensive Security Intern (VAPT)",
+  "o": "Infoziant Security · Sacramento, CA",
+  "y": "Jun – Dec 2025",
+  "ini": "IN",
+  "logo": "logo-infoziant.png",
+  "d": "Risk-based vulnerability assessment and remediation.",
+  "t": [
+   "Tenable Nessus",
+   "CVE Prioritization",
+   "Remediation"
+  ],
+  "blurb": "Cybersecurity company, protecting organizational infrastructure, sensitive data and communications",
+  "secs": [
+   {
+    "p": [
+     "Identified and prioritized 150+ vulnerabilities using Tenable Nessus, reducing overall security exposure by 65% through risk-based vulnerability assessment and remediation.",
+     "Investigated a critical OpenSSH authentication vulnerability and recommended a version upgrade to strengthen access controls and reduce network compromise risk.",
+     "Automated severity classification by validating vulnerabilities, filtering false positives, and prioritizing CVEs, resulting in nearly 90% SLA closure rate."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "prompt-infotech",
+  "n": "Security Operations Analyst Intern",
+  "o": "Prompt Infotech · Coimbatore, India",
+  "y": "Dec 2024 – May 2025",
+  "ini": "PI",
+  "logo": "logo-prompt.png",
+  "d": "Security monitoring, alert tuning and event investigation.",
+  "t": [
+   "Security Monitoring",
+   "Firewall Logs",
+   "Alert Triage"
+  ],
+  "blurb": "Technology firm providing enterprise security solutions and compliance management.",
+  "secs": [
+   {
+    "p": [
+     "Reduced unnecessary alerts by 35% by tuning security monitoring rules and alert thresholds, improving detection and response to critical threats.",
+     "Analyzed firewall logs and authentication records to detect and contain security events, including privilege escalation, ransomware, and unauthorized data exfiltration attempts."
+    ]
+   }
+  ]
+ },
+ {
+  "id": "amshuhu",
+  "n": "System Administrator Intern",
+  "o": "Amshuhu iTech Solutions · Chennai, India",
+  "y": "Aug – Oct 2023",
+  "ini": "AI",
+  "logo": "logo-amshuhu.png",
+  "d": "Windows and Linux hardening and administration.",
+  "t": [
+   "Windows",
+   "Linux",
+   "Active Directory",
+   "PowerShell"
+  ],
+  "blurb": "Global information technology solutions provider deploying enterprise-wide tech-enabled software solutions.",
+  "secs": [
+   {
+    "p": [
+     "Hardened Windows/Linux systems through patching, vulnerability checks, and secure configurations using RDP/PuTTY, while automating Active Directory user, password, and permission management with PowerShell and supporting secure deployments via WinSCP."
+    ]
+   }
+  ]
+ }
 ];
 
 const interests=["AI security", "Cloud security", "Security for AI", "Incident response", "Digital forensics", "Security operations", "Vulnerability management"];
@@ -326,7 +452,7 @@ document.getElementById('patentList').innerHTML=`<ol class="edu proj">${projects
 const job=e=>`
 <li><div class="ed-pic" aria-hidden="true">${e.logo?`<img src="${esc(e.logo)}" alt="">`:esc(e.ini)}</div>
   <div><h4>${esc(e.n)}</h4><p class="org">${esc(e.o)}</p><p class="ed-date">${esc(e.y)}</p><p>${esc(e.d)}</p>
-  <ul class="pts">${e.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${tags(e.t)}</div>
+  ${tags(e.t)}<a class="btn" href="#experience-${e.id}">Read More</a></div>
 </li>`;
 document.getElementById('expList').innerHTML=`<ol class="edu exp">${exp.map(job).join('')}</ol>`;
 
@@ -340,6 +466,18 @@ mark('about');
 
 /* project pages */
 const main=document.getElementById('main'),det=document.getElementById('detail'),inner=document.getElementById('detailInner');
+const showExp=e=>{
+  inner.innerHTML=`
+  <a class="back" href="#experience">← Back to experience</a>
+  <h1>${esc(e.n)}</h1>
+  <p class="lede">${esc(e.o)} · ${esc(e.y)}</p>
+  ${e.blurb?`<p class="muted">${esc(e.blurb)}</p>`:''}
+  ${tags(e.t)}
+  ${e.secs.map(s=>`${s.h?`<h2>${esc(s.h)}</h2>`:'<h2>What I did</h2>'}<ul class="b">${s.p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}
+  <div class="btns" style="margin-top:28px"><a class="btn" href="#experience">All experience</a></div>`;
+  main.hidden=true;det.hidden=false;window.scrollTo(0,0);mark('experience');
+  document.title=e.n+" — Naveen Jeevanantham";
+};
 const showDetail=p=>{
   inner.innerHTML=`
   <a class="back" href="#${p.sec||'projects'}">← Back to ${p.sec?'patent':'all projects'}</a>
@@ -348,9 +486,12 @@ const showDetail=p=>{
   ${tags(p.t)}
   <div class="dthumb" style="position:relative">${pic(p)}</div>
   ${(f=>f.length?`<div class="facts dfacts" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">${f.map(([k,v])=>`<div><span>${k}</span>${esc(v)}</div>`).join('')}</div>`:'')([['Year',p.y],['Role',p.role],['Duration',p.time]].filter(x=>x[1]))}
+  ${p.sub?`<p class="dsub">${esc(p.sub)}</p>`:''}
   <h2>Overview</h2><p class="muted">${esc(p.about)}</p>
   <h2>What I did</h2><ul class="b">${p.did.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
   ${p.res.length?`<h2>Results</h2><ul class="b">${p.res.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+  ${p.full&&p.full.length?`<h2>Full details</h2><ul class="b">${p.full.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${p.note?`<p class="muted">${esc(p.note)}</p>`:''}`:''}
+  ${p.figs&&p.figs.length?`<h2>Figures and diagrams</h2>${p.figs.map(([s,c])=>`<figure class="fig"><img src="${esc(s)}" alt="${esc(c)}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('')}`:''}
   <div class="btns" style="margin-top:28px">
     ${p.gh?`<a class="btn red" href="${esc(p.gh)}">View on GitHub</a>`:''}
     ${p.demo?`<a class="btn" href="${esc(p.demo)}">Live demo</a>`:''}
@@ -363,6 +504,8 @@ const route=()=>{
   const h=location.hash.slice(1);
   const p=h.startsWith('project-')&&projects.find(x=>'project-'+x.id===h);
   if(p){showDetail(p);return;}
+  const ex=h.startsWith('experience-')&&exp.find(x=>'experience-'+x.id===h);
+  if(ex){showExp(ex);return;}
   const was=main.hidden;main.hidden=false;det.hidden=true;document.title="Naveen Jeevanantham — Portfolio";
   if(was){const t=h&&document.getElementById(h);requestAnimationFrame(()=>t?t.scrollIntoView():window.scrollTo(0,0));}
 };
