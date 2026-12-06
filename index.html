@@ -202,6 +202,7 @@ section#patent,section#patent *,section#contact,section#contact *{font-family:'S
 #contact p{font-size:18pt!important}
 #contact .addr{font-size:12pt!important}
 #education ol.edu li div h4+p{color:var(--red)!important}
+.vidnote{color:var(--red);margin:10px 0 6px!important;font-size:12pt!important}
 </style>
 </head>
 <body>
@@ -502,7 +503,7 @@ const card=p=>`
 </article>`;
 const step=p=>`
 <li><a class="ed-pic" href="#project-${p.id}" tabindex="-1" aria-hidden="true">${p.img?`<img src="${esc(p.img)}" alt="">`:darkArt(p)}</a>
-  <div><h4>${esc(p.n)}</h4><p>${esc(p.d)}</p>${p.y?`<p class="ed-date">${esc(p.y)}</p>`:''}${tags(p.t)}<a class="btn" href="#project-${p.id}">Read More</a></div>
+  <div><h4>${esc(p.n)}</h4><p>${esc(p.d)}</p>${p.y?`<p class="ed-date">${esc(p.y)}</p>`:''}${tags(p.t)}${p.video?`<p class="vidnote">▶ Click Read More to watch our demo video</p>`:''}<a class="btn" href="#project-${p.id}">Read More</a></div>
 </li>`;
 document.getElementById('projList').innerHTML=`<ol class="edu proj">${projects.filter(p=>p.sec!=='patent').map(step).join('')}</ol>`;
 document.getElementById('patentList').innerHTML=`<ol class="edu proj">${projects.filter(p=>p.sec==='patent').map(step).join('')}</ol>`;
