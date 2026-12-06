@@ -157,6 +157,19 @@ main section{min-height:100vh;min-height:100svh}
 #about .subh{font-size:28px;font-weight:700;color:#fff;margin:0 0 14px;display:block}
 #about h2.sec{position:relative;display:block;width:fit-content;line-height:1.05;padding-bottom:14px}
 #about h2.sec::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath d='M0 12 C35 12 65 10 88 4 L86 1 L99 2 L94 10 L92 6.5 C68 12.5 35 13.5 0 12Z' fill='%23ffffff'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+body{--green:#39C95A;--greenSoft:rgba(57,201,90,.13);--side:#171717}
+.menu a:hover{background:var(--greenSoft)}
+.menu a.on{border-left-color:var(--green);background:var(--greenSoft)}
+.avatar{box-shadow:0 0 0 6px var(--side),0 0 0 7px rgba(57,201,90,.55),0 0 22px rgba(57,201,90,.25)}
+.socials a:hover{color:var(--green)}
+.interests li{border-color:rgba(57,201,90,.45)}
+.now li::marker{color:var(--green)}
+.edu>li:not(:last-child)::before{background:linear-gradient(var(--green),rgba(57,201,90,.15))}
+.edu .ed-date{color:var(--green)!important}
+.exp .tags li{background:var(--greenSoft);color:#7fe39a}
+.btn:not(.red):hover{border-color:var(--green)}
+.card:hover{border-color:rgba(57,201,90,.5)}
+.back:hover{color:var(--green)}
 </style>
 </head>
 <body>
