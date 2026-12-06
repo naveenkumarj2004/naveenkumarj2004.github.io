@@ -184,6 +184,7 @@ section#projects,section#projects *,section#experience,section#experience *{font
 #projects ol.edu li div p,#experience ol.edu li div p{font-size:12pt!important}
 #projects ol.edu li div h4+p,#experience ol.edu li div h4+p{font-size:15pt!important}
 .exp .ed-pic[style*="#000"] img{width:56px;height:56px;object-fit:cover}
+.exp .ed-pic img.cv{width:56px;height:56px;object-fit:cover}
 </style>
 </head>
 <body>
@@ -352,7 +353,10 @@ const exp=[
     "How a benchmark task is run: collect, check, AI works, grade, score."
    ]
   ],
-  "gh": "https://github.com/naveenkumarj2004/Sekura-benchmark-reviews"
+  "gh": "https://github.com/naveenkumarj2004/Sekura-benchmark-reviews",
+  "logo": "logo-sekura.png",
+  "bg": "#041237",
+  "cover": true
  },
  {
   "id": "purdue-ta",
@@ -408,7 +412,7 @@ const exp=[
     ]
    }
   ],
-  "bg": "#171717"
+  "bg": "#041237"
  },
  {
   "id": "prompt-infotech",
@@ -487,7 +491,7 @@ document.getElementById('projList').innerHTML=`<ol class="edu proj">${projects.f
 document.getElementById('patentList').innerHTML=`<ol class="edu proj">${projects.filter(p=>p.sec==='patent').map(step).join('')}</ol>`;
 
 const job=e=>`
-<li><div class="ed-pic" aria-hidden="true"${e.bg?` style="background:${e.bg}"`:''}>${e.logo?`<img src="${esc(e.logo)}" alt="">`:esc(e.ini)}</div>
+<li><div class="ed-pic" aria-hidden="true"${e.bg?` style="background:${e.bg}"`:''}>${e.logo?`<img src="${esc(e.logo)}" alt=""${e.cover?' class="cv"':''}>`:esc(e.ini)}</div>
   <div><h4>${esc(e.n)}</h4><p class="org">${esc(e.o)}</p><p class="ed-date">${esc(e.y)}</p><p>${esc(e.d)}</p>
   ${tags(e.t)}<a class="btn" href="#experience-${e.id}">Read More</a></div>
 </li>`;
