@@ -292,7 +292,7 @@ const exp=[
   {"n": "System Administrator Intern", "o": "Amshuhu iTech Solutions · Chennai, India", "y": "Aug – Oct 2023", "ini": "AI", "d": "Windows and Linux hardening and administration.", "t": ["Windows", "Linux", "Active Directory", "PowerShell"], "p": ["Hardened systems through patching, vulnerability checks and secure configuration", "Automated Active Directory user and permission administration with PowerShell"], "logo": "logo-amshuhu.png"}
 ];
 
-const interests=["Security operations", "Incident response", "Vulnerability management", "Cloud security", "AI security", "Digital forensics"];
+const interests=["AI security", "Cloud security", "Security for AI", "Incident response", "Digital forensics", "Security operations", "Vulnerability management"];
 
 document.getElementById('socials').innerHTML=links.filter(l=>l.n!=="Home").map(l=>`<a href="${esc(l.u)}" aria-label="${esc(l.n)}" title="${esc(l.n)}"><svg viewBox="0 0 24 24" aria-hidden="true">${l.i}</svg></a>`).join('');
 document.getElementById('interests').innerHTML=interests.map(x=>`<li>${esc(x)}</li>`).join('');
